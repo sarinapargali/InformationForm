@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InformationForm.MyConsole/InformationForm.MyConsole.csproj" />
+  <Project Path="InformationForm.MyWinFormsApp/InformationForm.MyWinFormsApp.csproj" />
+</Solution>
