@@ -1,4 +1,7 @@
 <Solution>
-  <Project Path="InformationForm.MyConsole/InformationForm.MyConsole.csproj" />
-  <Project Path="InformationForm.MyWinFormsApp/InformationForm.MyWinFormsApp.csproj" />
+  <Folder Name="/docs/" />
+  <Folder Name="/src/">
+    <Project Path="InformationForm.MyConsole/InformationForm.MyConsole.csproj" />
+    <Project Path="InformationForm.MyWinFormsApp/InformationForm.MyWinFormsApp.csproj" />
+  </Folder>
 </Solution>
