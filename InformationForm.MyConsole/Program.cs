@@ -1,4 +1,4 @@
-﻿using InformationForm.MyConsole.Models;
+﻿using InformationForm.DataLayer.Models;
 
 namespace InformationForm.MyConsole
 {

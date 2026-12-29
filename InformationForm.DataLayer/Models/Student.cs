@@ -2,10 +2,14 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace InformationForm.MyConsole.Models
+namespace InformationForm.DataLayer.Models
 {
-    internal class Student:User
+    public class Student:User
     {
+        public Student(): base("","","","")
+        {
+
+        }
         public Student(string  name,string lastName,string mobileNumber,string nationalCode):base(name, lastName, mobileNumber, nationalCode)
         {
             

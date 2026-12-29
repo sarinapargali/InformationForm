@@ -39,11 +39,11 @@
             // 
             userNameLabel.AutoSize = true;
             userNameLabel.BackColor = Color.Transparent;
-            userNameLabel.Font = new Font("Times New Roman", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            userNameLabel.Font = new Font("Times New Roman", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
             userNameLabel.ForeColor = SystemColors.Info;
-            userNameLabel.Location = new Point(139, 174);
+            userNameLabel.Location = new Point(394, 229);
             userNameLabel.Name = "userNameLabel";
-            userNameLabel.Size = new Size(110, 26);
+            userNameLabel.Size = new Size(192, 46);
             userNameLabel.TabIndex = 0;
             userNameLabel.Text = "Username:";
             // 
@@ -52,22 +52,22 @@
             userNameTextBox.BackColor = Color.FromArgb(223, 213, 196);
             userNameTextBox.BorderStyle = BorderStyle.FixedSingle;
             userNameTextBox.Cursor = Cursors.IBeam;
-            userNameTextBox.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            userNameTextBox.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             userNameTextBox.ForeColor = SystemColors.ActiveCaptionText;
-            userNameTextBox.Location = new Point(277, 174);
+            userNameTextBox.Location = new Point(592, 236);
             userNameTextBox.Name = "userNameTextBox";
-            userNameTextBox.Size = new Size(188, 30);
+            userNameTextBox.Size = new Size(253, 42);
             userNameTextBox.TabIndex = 1;
             // 
             // loginButton
             // 
             loginButton.BackColor = Color.Transparent;
             loginButton.FlatStyle = FlatStyle.Popup;
-            loginButton.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            loginButton.Font = new Font("Times New Roman", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             loginButton.ForeColor = SystemColors.Info;
-            loginButton.Location = new Point(139, 315);
+            loginButton.Location = new Point(394, 435);
             loginButton.Name = "loginButton";
-            loginButton.Size = new Size(326, 64);
+            loginButton.Size = new Size(451, 83);
             loginButton.TabIndex = 2;
             loginButton.Text = "Login";
             loginButton.UseVisualStyleBackColor = false;
@@ -77,11 +77,11 @@
             // 
             passwordLabel.AutoSize = true;
             passwordLabel.BackColor = Color.Transparent;
-            passwordLabel.Font = new Font("Times New Roman", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passwordLabel.Font = new Font("Times New Roman", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
             passwordLabel.ForeColor = SystemColors.Info;
-            passwordLabel.Location = new Point(139, 250);
+            passwordLabel.Location = new Point(394, 329);
             passwordLabel.Name = "passwordLabel";
-            passwordLabel.Size = new Size(108, 26);
+            passwordLabel.Size = new Size(184, 46);
             passwordLabel.TabIndex = 3;
             passwordLabel.Text = "Password:";
             // 
@@ -90,10 +90,11 @@
             passwordTextBox.BackColor = Color.FromArgb(223, 213, 196);
             passwordTextBox.BorderStyle = BorderStyle.FixedSingle;
             passwordTextBox.Cursor = Cursors.IBeam;
-            passwordTextBox.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            passwordTextBox.Location = new Point(277, 250);
+            passwordTextBox.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passwordTextBox.Location = new Point(592, 336);
             passwordTextBox.Name = "passwordTextBox";
-            passwordTextBox.Size = new Size(188, 30);
+            passwordTextBox.PasswordChar = '*';
+            passwordTextBox.Size = new Size(253, 42);
             passwordTextBox.TabIndex = 4;
             // 
             // LoginForm
@@ -102,18 +103,19 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(223, 213, 196);
             BackgroundImage = Properties.Resources.studentForm_backGround;
-            BackgroundImageLayout = ImageLayout.None;
-            ClientSize = new Size(617, 544);
+            BackgroundImageLayout = ImageLayout.Stretch;
+            ClientSize = new Size(1535, 750);
             Controls.Add(passwordTextBox);
             Controls.Add(passwordLabel);
             Controls.Add(loginButton);
             Controls.Add(userNameTextBox);
             Controls.Add(userNameLabel);
             Cursor = Cursors.Hand;
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "LoginForm";
+            StartPosition = FormStartPosition.Manual;
             Text = "Login";
-            Load += Form1_Load;
+            WindowState = FormWindowState.Maximized;
             ResumeLayout(false);
             PerformLayout();
         }

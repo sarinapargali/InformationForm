@@ -1,6 +1,13 @@
 <Solution>
   <Folder Name="/docs/" />
-  <Folder Name="/src/">
+  <Folder Name="/src/" />
+  <Folder Name="/src/BusinessLayer/">
+    <Project Path="InformationForm.BusinessLayer/InformationForm.BusinessLayer.csproj" Id="f45490f2-105a-41a6-9046-3bd1279bd510" />
+  </Folder>
+  <Folder Name="/src/DataLayer/">
+    <Project Path="InformationForm.DataLayer/InformationForm.DataLayer.csproj" Id="6f72093b-c618-4498-96f1-e14095d7f5e9" />
+  </Folder>
+  <Folder Name="/src/PresentationLayer/">
     <Project Path="InformationForm.MyConsole/InformationForm.MyConsole.csproj" />
     <Project Path="InformationForm.MyWinFormsApp/InformationForm.MyWinFormsApp.csproj" />
   </Folder>
