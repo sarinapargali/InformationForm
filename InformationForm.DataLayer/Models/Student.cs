@@ -10,11 +10,11 @@ namespace InformationForm.DataLayer.Models
         {
 
         }
-        public Student(string  name,string lastName,string mobileNumber,string nationalCode):base(name, lastName, mobileNumber, nationalCode)
+        public Student(string  name,string lastName,string phoneNumber,string nationalCode):base(name, lastName, phoneNumber, nationalCode)
         {
             
         }
-        public Student(string name, string lastName, string mobileNumber, string nationalCode,DateTime birthDate):this(name, lastName, mobileNumber, nationalCode)
+        public Student(string name, string lastName, string phoneNumber, string nationalCode,DateTime birthDate):this(name, lastName, phoneNumber, nationalCode)
         {
             if (birthDate==DateTime.MinValue)
             {
@@ -23,6 +23,7 @@ namespace InformationForm.DataLayer.Models
             }
             BirthDate=birthDate;
         }
+        public string LastDocument { get; set; }
        
     }
 }

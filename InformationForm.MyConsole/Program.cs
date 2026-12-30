@@ -27,8 +27,8 @@ namespace InformationForm.MyConsole
             try
             {
                 DateTime date = DateTime.Now.AddYears(-21);
-                Student s1 = new(name: name, lastName: "pargali", mobileNumber: phoneNumber, nationalCode: "0200565818");
-                Student s2 = new(name: name, lastName: "pargali", mobileNumber: phoneNumber, nationalCode: "0200565818", birthDate: date);
+                Student s1 = new(name: name, lastName: "pargali", phoneNumber: phoneNumber, nationalCode: "0200565818");
+                Student s2 = new(name: name, lastName: "pargali", phoneNumber: phoneNumber, nationalCode: "0200565818", birthDate: date);
             }
             catch (Exception ex)
             {

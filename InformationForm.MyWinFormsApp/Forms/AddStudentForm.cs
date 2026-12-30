@@ -1,5 +1,6 @@
 ﻿using InformationForm.BusinessLayer.Extensions;
 using InformationForm.BusinessLayer.Validations;
+using InformationForm.BusinessLayer.Dtos;
 using InformationForm.DataLayer.Models;
 using Newtonsoft.Json;
 using System;
@@ -11,12 +12,13 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Windows.Forms;
 using InformationForm.MyWinFormsApp.Forms;
+using InformationForm.BusinessLayer.Businesses;
 
 namespace InformationForm.MyWinFormsApp.Forms
 {
     public partial class AddStudentForm : Form
     {
-        List<Student> students = new List<Student>();
+       
         public AddStudentForm()
         {
             InitializeComponent();
@@ -24,41 +26,45 @@ namespace InformationForm.MyWinFormsApp.Forms
 
         private void addStudentButton_Click(object sender, EventArgs e)
         {
-            string name = firstNameTextBox.Text;
-            string lastName = lastNameTextBox.Text;
-            string phoneNumber = phoneNumberTextBox.Text.ToPhoneFormat();
-            if (!PhoneValidation.Validate(phoneNumber))
+            try
             {
-                MessageBox.Show("Please enter your phone number correctly in 11 digits");
+                RegisterStudentByAdminDto dto = new RegisterStudentByAdminDto()
+                {
+                    name = firstNameTextBox.Text,
+                    lastName = lastNameTextBox.Text,
+                    phoneNumber = phoneNumberTextBox.Text.ToPhoneFormat(),
+                    nationalCode = nationalCodeTextBox.Text,
+                };
+
+                if (!PhoneValidation.Validate(dto.phoneNumber))
+                {
+                    MessageBox.Show("Please enter your phone number correctly in 11 digits");
+                    return;
+                }
+
+                StudentBusiness studentBusiness = new StudentBusiness();
+                studentBusiness.RegisterByAdmin(dto);
+
+
+                studentDataGridView.DataSource = studentBusiness.GetStudents();
+
+                firstNameTextBox.Text = default;
+                lastNameTextBox.Text = default;
+                phoneNumberTextBox.Text = default;
+                nationalCodeTextBox.Text = default;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("System error occurred.");
                 return;
             }
-            string nationalCode = nationalCodeTextBox.Text;
-            Student st = new Student(name, lastName, phoneNumber, nationalCode);
-            students.Add(st);
-
-            studentDataGridView.DataSource = students;
-
-            firstNameTextBox.Text = default;
-            lastNameTextBox.Text = default;
-            phoneNumberTextBox.Text = default;
-            nationalCodeTextBox.Text = default;
-        }
-
+            }
+        
         private void showByMockButton_Click(object sender, EventArgs e)
         {
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "MockData", "students.json");
-            string json = null;
-            if(File.Exists(filePath))
-            {
-                json = File.ReadAllText(filePath);
-            }
-            else
-            {
-                MessageBox.Show("could not found mockdata file.");
-                return;
-            }
-            List<Student>students=JsonConvert.DeserializeObject<List<Student>>(json);
-            studentDataGridView.DataSource=students;
+            StudentBusiness studentBusiness = new StudentBusiness();
+
+            studentDataGridView.DataSource=studentBusiness.LoadStudentMockData();
         }
     }
 }
